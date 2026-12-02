@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesap ve Veri Silme — SoruCevapp</title>
+  <style>
+    :root {
+      --bg: #F0F3F8;
+      --card: #FFFFFF;
+      --ink: #1A2233;
+      --muted: #5F6B7E;
+      --line: #E2E7EF;
+      --acc: #0B8F7F;
+      --danger: #C5281C;
+      --danger-bg: #FCE7E4;
+      --warn-bg: #FEF3C7;
+      --warn-ink: #92400E;
+      --warn-line: #F59E0B;
+      --ok-bg: #E0F5EC;
+      --ok-ink: #0B8457;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E131A;
+        --card: #161E29;
+        --ink: #F1F5F9;
+        --muted: #94A3B8;
+        --line: #273244;
+        --acc: #2DD4BF;
+        --danger: #F87171;
+        --danger-bg: rgba(248, 113, 113, 0.14);
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --warn-ink: #FCD34D;
+        --warn-line: #D97706;
+        --ok-bg: rgba(45, 212, 191, 0.14);
+        --ok-ink: #5EEAD4;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 64px; }
+    nav { margin-bottom: 18px; font-size: 14px; }
+    nav a { color: var(--acc); text-decoration: none; font-weight: 600; margin-right: 16px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    h2 { margin: 20px 0 8px; font-size: 18px; }
+    p, li { font-size: 15px; }
+    ul { padding-left: 20px; }
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-ink);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .warn a { color: inherit; font-weight: 700; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    button, .btn-link {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    button:hover, .btn-link:hover { border-color: var(--acc); }
+    button.primary { background: var(--acc); color: #fff; border-color: transparent; }
+    button.danger { background: var(--danger); color: #fff; border-color: transparent; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.err { background: var(--danger-bg); color: var(--danger); }
+    .status.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .status.info { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+    .hidden { display: none; }
+    details { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+    a { color: var(--acc); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="./index.html">&larr; Yasal Merkez</a>
+      <a href="./gizlilik.html">Gizlilik Politikası</a>
+      <a href="./kosullar.html">Kullanım Koşulları</a>
+      <a href="./destek.html">Destek</a>
+    </nav>
+
+    <section class="panel">
+      <h1>Hesap ve Veri Silme</h1>
+      <p>
+        SoruCevapp hesabınızı ve tüm ilişkili verilerinizi uygulama yüklü olmasa dahi bu sayfa üzerinden
+        kalıcı olarak silebilirsiniz. Bu işlem <strong>geri alınamaz</strong>.
+      </p>
+
+      <div class="warn">
+        <strong>Önemli — Aktif Abonelik İptali:</strong>
+        Hesabınızı silmeniz, Apple App Store veya Google Play üzerindeki aktif 7 günlük ücretsiz denemenizi
+        veya otomatik yenilenen aboneliğinizi <strong>otomatik olarak iptal etmez</strong>. Ek ücret yansımaması için
+        hesabınızı silmeden önce aboneliğinizi ilgili mağazadan iptal edin:
+        <br>
+        &bull; iOS / iPadOS: <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">Apple Abonelikleri Yönet</a><br>
+        &bull; Android: <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play Abonelikleri Yönet</a>
+      </div>
+
+      <h2>Silinen Veriler (Derhal ve Kalıcı)</h2>
+      <ul>
+        <li>Kimlik ve oturum kaydınız (Firebase Authentication hesabı, e-posta, ad/takma ad, UID)</li>
+        <li>Tüm bulut çalışma ilerlemeniz ve FSRS-6 tekrar geçmişiniz (<code>data/users/{uid}/*</code>)</li>
+        <li>Sıralama puanlarınız, Daire özetiniz, Grup Notlarınız ve Meydan Okuma kayıtlarınız (<code>skor/{uid}</code>, <code>profiles/{uid}</code>)</li>
+        <li>Video istekleriniz ve hata bildirimleriniz (<code>videoistek/{uid}</code>) ile canlı Ortak Oda oturumunuz</li>
+      </ul>
+
+      <h2>Saklanması Zorunlu Kayıtlar</h2>
+      <p>
+        Apple App Store veya Google Play üzerinden gerçekleştirilen satın alma işlemlerinin fatura ve vergi kayıtları,
+        ilgili mağaza platformları tarafından yasal saklama süreleri boyunca tutulur; geliştirici tarafından silinemez.
+      </p>
+    </section>
+
+    <section class="panel" id="self-service">
+      <h2>Çevrimiçi Hesap Silme (Anında İşlem)</h2>
+      <p id="config-note" style="color: var(--muted); font-size: 14px;">
+        Hesabınızı doğrulamak için uygulamadaki oturum yönteminizle giriş yapın.
+      </p>
+
+      <div id="signed-out-box">
+        <div class="btn-row">
+          <button type="button" id="btn-google">Google ile Giriş Yap</button>
+          <button type="button" id="btn-apple">Apple ile Giriş Yap</button>
+        </div>
+
+        <details>
+          <summary>E-posta ve şifre ile giriş yap</summary>
+          <form id="email-form" style="margin-top: 12px;">
+            <input type="email" id="inp-email" placeholder="E-posta adresiniz" autocomplete="email" required>
+            <input type="password" id="inp-pass" placeholder="Şifreniz" autocomplete="current-password" required>
+            <button type="submit" class="primary">E-posta ile Giriş Yap</button>
+          </form>
+        </details>
+      </div>
+
+      <div id="signed-in-box" class="hidden">
+        <p>Giriş yapılan hesap: <strong id="user-label"></strong></p>
+        <label style="display:block; font-size:14px; margin-bottom:8px;">
+          Onaylamak için aşağıya <strong>SIL</strong> yazın:
+        </label>
+        <input type="text" id="inp-confirm" placeholder="SIL" autocomplete="off">
+        <div class="btn-row">
+          <button type="button" id="btn-delete" class="danger">Hesabımı ve Tüm Verilerimi Kalıcı Olarak Sil</button>
+          <button type="button" id="btn-signout">Çıkış Yap</button>
+        </div>
+      </div>
+
+      <div id="status-box" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Manuel Destek Yoluyla Silme Talebi</h2>
+      <p>
+        Oturum açma bilgilerinize erişemiyorsanız veya manuel yardım istiyorsanız, kayıtlı e-posta adresinizden
+        aşağıdaki bağlantıyla hesap silme talebi gönderebilirsiniz. Talepler kimlik teyidi sonrası en geç
+        <strong>72 saat</strong> içinde sonuçlandırılır.
+      </p>
+      <a class="btn-link" href="mailto:furkantemizsoy@gmail.com?subject=SoruCevapp%20Hesap%20ve%20Veri%20Silme%20Talebi&body=Merhaba%2C%0A%0ASoruCevapp%20hesab%C4%B1m%C4%B1n%20ve%20t%C3%BCm%20ili%C5%9Fkili%20verilerimin%20kal%C4%B1c%C4%B1%20olarak%20silinmesini%20talep%20ediyorum.%0A%0AKay%C4%B1tl%C4%B1%20e-posta%20adresim%3A%20%0AGiri%C5%9F%20y%C3%B6ntemim%20(Apple%20%2F%20Google%20%2F%20E-posta)%3A%20">
+        E-posta ile Silme Talebi Gönder (furkantemizsoy@gmail.com)
+      </a>
+    </section>
+  </main>
+
+  <script type="module">
+    // Firebase Web SDK modular v13 (verified latest: 13.4.0)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      OAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      getFunctions,
+      httpsCallable
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+
+    // Live Firebase Web configuration (`newagent-xysrht`)
+    // Not: Bu sayfayı yayınladığınız GitHub Pages / özel alan adını Firebase Auth -> Authorized domains listesine ekleyin.
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCoPoHaIMwRJbaBfrk3zcDue7sYZ_8QMjE",
+      authDomain: "newagent-xysrht.firebaseapp.com",
+      databaseURL: "https://newagent-xysrht.firebaseio.com",
+      projectId: "newagent-xysrht",
+      storageBucket: "newagent-xysrht.firebasestorage.app",
+      messagingSenderId: "104031214074",
+      appId: "1:104031214074:web:307f546f32904bf6c0ec43"
+    };
+
+    const statusBox = document.getElementById("status-box");
+    const signedOutBox = document.getElementById("signed-out-box");
+    const signedInBox = document.getElementById("signed-in-box");
+    const userLabel = document.getElementById("user-label");
+    const confirmInput = document.getElementById("inp-confirm");
+    const deleteBtn = document.getElementById("btn-delete");
+
+    function showStatus(msg, kind = "info") {
+      statusBox.textContent = msg;
+      statusBox.className = "status show " + kind;
+    }
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    // Matches default region (`us-central1`) of `deleteMyAccount` in functions/src/index.ts
+    const functions = getFunctions(app);
+    const deleteMyAccountFn = httpsCallable(functions, "deleteMyAccount");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        signedOutBox.classList.add("hidden");
+        signedInBox.classList.remove("hidden");
+        userLabel.textContent = user.email || user.displayName || user.uid;
+      } else {
+        signedInBox.classList.add("hidden");
+        signedOutBox.classList.remove("hidden");
+        confirmInput.value = "";
+      }
+    });
+
+    document.getElementById("btn-google").addEventListener("click", async () => {
+      try {
+        showStatus("Google oturumu açılıyor…", "info");
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        showStatus("Oturum doğrulandı. Hesabınızı silmek için aşağıya SIL yazıp onaylayın.", "info");
+      } catch (err) {
+        showStatus("Google ile giriş başarısız: " + (err?.message || err), "err");
+      }
+    });
+
+    document.getElementById("btn-apple").addEventListener("click", async () => {
+      try {
+        showStatus("Apple oturumu açılıyor…", "info");
+        const provider = new OAuthProvider("apple.com");
+        provider.addScope("email");
+        provider.addScope("name");
+        await signInWithPopup(auth, provider);
+        showStatus("Oturum doğrulandı. Hesabınızı silmek için aşağıya SIL yazıp onaylayın.", "info");
+      } catch (err) {
+        showStatus("Apple ile giriş başarısız: " + (err?.message || err), "err");
+      }
+    });
+
+    document.getElementById("email-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const email = document.getElementById("inp-email").value.trim();
+        const pass = document.getElementById("inp-pass").value;
+        showStatus("Giriş yapılıyor…", "info");
+        await signInWithEmailAndPassword(auth, email, pass);
+        showStatus("Oturum doğrulandı. Hesabınızı silmek için aşağıya SIL yazıp onaylayın.", "info");
+      } catch (err) {
+        showStatus("E-posta ile giriş başarısız: " + (err?.message || err), "err");
+      }
+    });
+
+    document.getElementById("btn-signout").addEventListener("click", async () => {
+      await signOut(auth);
+      showStatus("Oturum kapatıldı.", "info");
+    });
+
+    deleteBtn.addEventListener("click", async () => {
+      if (confirmInput.value.trim().toLocaleUpperCase("tr-TR") !== "SIL" &&
+          confirmInput.value.trim().toUpperCase() !== "SIL" &&
+          confirmInput.value.trim().toLocaleUpperCase("tr-TR") !== "SİL") {
+        showStatus("Lütfen onay kutusuna SIL yazın.", "err");
+        return;
+      }
+      deleteBtn.disabled = true;
+      try {
+        showStatus("Hesabınız ve tüm bulut verileriniz kalıcı olarak siliniyor…", "info");
+        await deleteMyAccountFn({ appleAuthCode: null });
+        await signOut(auth).catch(() => {});
+        showStatus(
+          "Hesabınız ve tüm ilişkili bulut verileriniz kalıcı olarak silindi. Aktif bir mağaza aboneliğiniz varsa App Store / Google Play ayarlarından iptal etmeyi unutmayın.",
+          "ok"
+        );
+      } catch (err) {
+        showStatus("Silme işlemi sırasında hata oluştu: " + (err?.message || err), "err");
+      } finally {
+        deleteBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

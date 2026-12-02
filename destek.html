@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destek ve SSS — SoruCevapp</title>
+  <style>
+    :root {
+      --bg: #F0F3F8;
+      --card: #FFFFFF;
+      --ink: #1A2233;
+      --muted: #5F6B7E;
+      --line: #E2E7EF;
+      --acc: #0B8F7F;
+      --soft: #E0F5EC;
+      --warn-bg: #FEF3C7;
+      --warn-ink: #92400E;
+      --warn-line: #F59E0B;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E131A;
+        --card: #161E29;
+        --ink: #F1F5F9;
+        --muted: #94A3B8;
+        --line: #273244;
+        --acc: #2DD4BF;
+        --soft: rgba(45, 212, 191, 0.14);
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --warn-ink: #FCD34D;
+        --warn-line: #D97706;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 64px; }
+    nav { margin-bottom: 18px; font-size: 14px; }
+    nav a { color: var(--acc); text-decoration: none; font-weight: 600; margin-right: 16px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 19px; }
+    p, li { font-size: 15px; }
+    details {
+      border-top: 1px solid var(--line);
+      padding: 13px 0;
+    }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    details p { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; }
+    .contact-box {
+      background: var(--soft);
+      border-left: 4px solid var(--acc);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14.5px;
+    }
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-ink);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 14px;
+    }
+    a { color: var(--acc); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav>
+      <a href="./index.html">&larr; Yasal Merkez</a>
+      <a href="./gizlilik.html">Gizlilik Politikası</a>
+      <a href="./kosullar.html">Kullanım Koşulları</a>
+      <a href="./hesap-sil.html">Hesap Silme</a>
+    </nav>
+
+    <section class="panel">
+      <h1>SoruCevapp Destek Merkezi</h1>
+      <p>
+        Abonelikler, cihazlar arası senkronizasyon, iPad / Apple Pencil kullanımı, içerik düzeltmeleri veya
+        topluluk güvenliği bildirimi için aşağıdaki kılavuzu inceleyebilir ya da bize doğrudan ulaşabilirsiniz.
+      </p>
+      <div class="contact-box">
+        <strong>Destek ve İhlal Bildirimi E-posta:</strong>
+        <a href="mailto:furkantemizsoy@gmail.com">furkantemizsoy@gmail.com</a><br>
+        <strong>Ortalama Yanıt Süresi:</strong> Teknik destek 48 saat, UGC/kötüye kullanım bildirimleri en geç 24 saat.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sık Sorulan Sorular</h2>
+
+      <details open>
+        <summary>7 günlük ücretsiz denemeyi veya aboneliğimi nasıl iptal ederim?</summary>
+        <p>
+          Abonelikler doğrudan Apple App Store veya Google Play tarafından yönetilir. Dönem bitiminden en az 24 saat
+          önce iptal ederek otomatik yenilemeyi durdurabilirsiniz:
+          <a href="https://apps.apple.com/account/subscriptions" target="_blank" rel="noopener noreferrer">Apple App Store Abonelikler</a> ·
+          <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play Abonelikler</a>.
+        </p>
+      </details>
+
+      <details>
+        <summary>Yeni cihaza geçtim (veya iPhone + iPad birlikte kullanıyorum), aboneliğimi nasıl geri yüklerim?</summary>
+        <p>
+          Aynı Apple Kimliği / Google hesabı ile cihazınızda oturum açtıktan sonra SoruCevapp içindeki
+          <strong>Profil &gt; Üyelik / Planım &gt; Satın Alımları Geri Yükle</strong> düğmesine dokunun. Aynı kullanıcı
+          hesabıyla giriş yaptığınızda FSRS-6 çalışma ilerlemeniz de buluttan otomatik senkronize edilir.
+        </p>
+      </details>
+
+      <details>
+        <summary>Standart (Videosuz) ve Videolu (Plus) planlar arasındaki fark nedir?</summary>
+        <p>
+          Her iki plan da tüm 6 kanun soru bankasına, FSRS-6 aralıklı tekrar sistemine, mevzuat açıklamalarına,
+          iPad Apple Pencil çizim araçlarına, bulut senkronizasyonuna ve canlı Daire/Ortak Oda özelliklerine tam erişim
+          sağlar. <strong>Videolu (Plus)</strong> plan bunlara ek olarak kısa konu anlatım videolarını açar.
+        </p>
+      </details>
+
+      <details>
+        <summary>iPad’de Apple Pencil ile soru üzerinde çizim yaparken sayfa kayıyor, ne yapmalıyım?</summary>
+        <p>
+          Kart ekranının üstündeki kalem simgesine dokunarak çizim modunu açın. Apple Pencil ile dokunduğunuzda
+          uygulama otomatik olarak kalem çizimine geçer, parmağınızla kaydırmaya devam edebilirsiniz ve avuç içi
+          reddi aktif olur. Split View ve yatay/dikey ekran yönleri desteklenir.
+        </p>
+      </details>
+
+      <details>
+        <summary>Arkadaşlarımla özel Daire ve Ortak Oda nasıl kurarım?</summary>
+        <p>
+          <strong>Profil &gt; Daire Kodu</strong> ekranından 6 haneli yeni bir Daire kodu oluşturup arkadaşlarınızla
+          paylaşabilirsiniz. Aynı koda katılan kullanıcılar birbirlerinin haftalık sıralamasını, Daire akışını ve
+          canlı Ortak Oda oturumlarını görür. Dilediğiniz zaman "Genel Lig"e dönebilirsiniz.
+        </p>
+      </details>
+
+      <details>
+        <summary>Uygunsuz bir takma ad veya Grup Notu gördüm, nasıl bildiririm?</summary>
+        <p>
+          Sıralama, Daire veya Grup Notu kartındaki <strong>"Şikayet Et"</strong> düğmesine basarak anında moderasyon
+          ekibine bildirebilir ve <strong>"Engelle"</strong> düğmesiyle o kullanıcıyı ekranınızdan kalıcı olarak
+          gizleyebilirsiniz. Ayrıca <a href="mailto:furkantemizsoy@gmail.com?subject=SoruCevapp%20UGC%20%C4%B0hlal%20Bildirimi">furkantemizsoy@gmail.com</a>
+          adresine yazabilirsiniz (24 saat içinde işlem yapılır).
+        </p>
+      </details>
+
+      <details>
+        <summary>Hesabımı ve tüm verilerimi nasıl kalıcı olarak silebilirim?</summary>
+        <p>
+          Uygulama içinde <strong>Profil &gt; Hesap &amp; Silme</strong> ekranını kullanabilir veya uygulamayı
+          sildiyseniz <a href="./hesap-sil.html">Web Hesap Silme Sayfası</a> üzerinden hesabınızı derhal silebilirsiniz.
+        </p>
+      </details>
+
+      <details>
+        <summary>Bir soruda mevzuat değişikliği veya yazım hatası fark ettim.</summary>
+        <p>
+          Soru kartındaki hata bildirim alanından ya da <a href="mailto:furkantemizsoy@gmail.com?subject=SoruCevapp%20Soru%20D%C3%BCzeltme%20Bildirimi">furkantemizsoy@gmail.com</a>
+          üzerinden soru numarası ve kanun maddesini paylaşabilirsiniz; doğrulanmış güncellemeler bulut üzerinden
+          uygulamaya yansıtılır.
+        </p>
+      </details>
+    </section>
+
+    <section class="warn" aria-label="Resmî Kurum Bağımsızlık Beyanı">
+      <strong>Yasal Uyarı / Sorumluluk Reddi:</strong>
+      SoruCevapp bağımsız bir sınav hazırlık ve eğitim uygulamasıdır. T.C. Hazine ve Maliye Bakanlığı,
+      Gelir İdaresi Başkanlığı (GİB), Vergi Denetim Kurulu (VDK), ÖSYM, MEB veya herhangi bir resmî kamu
+      kurumu ile bağlantılı değildir ve resmî bir devlet uygulaması değildir. Resmî mevzuat kaynakları:
+      <a href="https://www.mevzuat.gov.tr" target="_blank" rel="noopener noreferrer">mevzuat.gov.tr</a> ·
+      <a href="https://www.resmigazete.gov.tr" target="_blank" rel="noopener noreferrer">resmigazete.gov.tr</a> ·
+      <a href="https://www.gib.gov.tr" target="_blank" rel="noopener noreferrer">gib.gov.tr</a>.
+    </section>
+  </main>
+</body>
+</html>
